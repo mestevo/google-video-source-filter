@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video Source Filter — Options</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Google Sans, Roboto, Arial, sans-serif;
+      background: #202124;
+      color: #e8eaed;
+      padding: 32px;
+      min-width: 340px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: #e8eaed;
+    }
+
+    p.sub {
+      font-size: 13px;
+      color: #9aa0a6;
+      margin-bottom: 28px;
+    }
+
+    .option-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .option-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 16px;
+      border-radius: 10px;
+      border: 1.5px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+      user-select: none;
+    }
+
+    .option-card:hover {
+      border-color: rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.07);
+    }
+
+    .option-card.selected {
+      border-color: #8ab4f8;
+      background: rgba(138,180,248,0.08);
+    }
+
+    .option-card input[type="radio"] { display: none; }
+
+    .option-preview {
+      flex: 1;
+    }
+
+    .option-label {
+      font-size: 14px;
+      font-weight: 500;
+      color: #e8eaed;
+      margin-bottom: 4px;
+    }
+
+    .option-desc {
+      font-size: 12px;
+      color: #9aa0a6;
+    }
+
+    .radio-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.15s;
+    }
+
+    .option-card.selected .radio-dot {
+      border-color: #8ab4f8;
+    }
+
+    .radio-dot::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #8ab4f8;
+      display: none;
+    }
+
+    .option-card.selected .radio-dot::after { display: block; }
+
+    /* Mini previews */
+    .preview-pills {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .preview-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 12px;
+      font-size: 11px;
+      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255,255,255,0.06);
+      color: #e8eaed;
+    }
+
+    .preview-pill.yt { border-color: rgba(255,0,0,0.45); background: rgba(255,0,0,0.12); }
+    .preview-pill.ig { border-color: rgba(193,53,132,0.45); background: rgba(193,53,132,0.12); }
+    .preview-pill.tt { border-color: rgba(255,255,255,0.3); background: rgba(255,255,255,0.08); }
+
+    .preview-tabs {
+      display: flex;
+      gap: 0;
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      margin-top: 8px;
+    }
+
+    .preview-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 6px 10px 5px;
+      font-size: 11px;
+      color: #9aa0a6;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+    }
+
+    .preview-tab.active {
+      color: #8ab4f8;
+      border-bottom-color: #8ab4f8;
+      font-weight: 500;
+    }
+
+    .save-btn {
+      padding: 9px 24px;
+      border-radius: 6px;
+      border: none;
+      background: #8ab4f8;
+      color: #202124;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .save-btn:hover { background: #aecbfa; }
+    .save-btn:active { transform: scale(0.98); }
+
+    .saved-msg {
+      display: inline-block;
+      margin-left: 12px;
+      font-size: 13px;
+      color: #81c995;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .saved-msg.show { opacity: 1; }
+  </style>
+</head>
+<body>
+  <h1>Video Source Filter Buttons</h1>
+  <p class="sub">Choose how source filters appear on Google Video search.</p>
+
+  <div class="option-group">
+
+    <label class="option-card" id="card-pill">
+      <input type="radio" name="style" value="pill">
+      <div class="option-preview">
+        <div class="option-label">Pill buttons</div>
+        <div class="option-desc">Colored buttons below the tab row, wraps on narrow windows.</div>
+        <div class="preview-pills">
+          <span class="preview-pill">All sources</span>
+          <span class="preview-pill yt">▶ YouTube</span>
+          <span class="preview-pill ig">◎ Instagram</span>
+          <span class="preview-pill tt">♪ TikTok</span>
+        </div>
+      </div>
+      <div class="radio-dot"></div>
+    </label>
+
+    <label class="option-card" id="card-tab">
+      <input type="radio" name="style" value="tab">
+      <div class="option-preview">
+        <div class="option-label">Tab style</div>
+        <div class="option-desc">Minimal tabs with underline, matches Google's own nav style. Scrolls horizontally on narrow windows.</div>
+        <div class="preview-tabs">
+          <span class="preview-tab active">All sources</span>
+          <span class="preview-tab">▶ YouTube</span>
+          <span class="preview-tab">◎ Instagram</span>
+          <span class="preview-tab">♪ TikTok</span>
+        </div>
+      </div>
+      <div class="radio-dot"></div>
+    </label>
+
+  </div>
+
+  <button class="save-btn" id="save">Save</button>
+  <span class="saved-msg" id="saved-msg">Saved!</span>
+
+  <script src="options.js"></script>
+</body>
+</html>
