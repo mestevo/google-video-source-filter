@@ -46,9 +46,13 @@
     }
   ];
 
+  // Google's `udm` values for the Videos tab. The tab links to `vids` now;
+  // `7` is the older value and still works for direct links and bookmarks.
+  const VIDEO_UDM_VALUES = ['vids', '7'];
+
   function isVideoSearchPage() {
     const params = new URLSearchParams(window.location.search);
-    return params.get('udm') === '7' || params.get('tbm') === 'vid';
+    return VIDEO_UDM_VALUES.includes(params.get('udm')) || params.get('tbm') === 'vid';
   }
 
   function getCurrentQuery() {
@@ -177,7 +181,7 @@
       if (el) return el;
     }
     // Last resort: find the tab row by looking for the element containing the Videos tab
-    const allLinks = document.querySelectorAll('a[href*="tbm=vid"], a[href*="udm=7"]');
+    const allLinks = document.querySelectorAll('a[href*="tbm=vid"], a[href*="udm=vids"], a[href*="udm=7"]');
     for (const link of allLinks) {
       const row = link.closest('div, nav, ul');
       if (row) return row;
